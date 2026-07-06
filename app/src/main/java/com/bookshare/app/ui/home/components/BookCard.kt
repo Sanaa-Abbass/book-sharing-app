@@ -1,5 +1,6 @@
-package com.bookshare.app.ui.theme.home.components
+package com.bookshare.app.ui.home.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -10,11 +11,13 @@ import com.bookshare.app.data.model.Book
 
 @Composable
 fun BookCard(
-    book: Book
+    book: Book,
+    onClick: () -> Unit
 ) {
 
     Card(
         modifier = Modifier.fillMaxWidth()
+            .clickable{ onClick() }
     ) {
 
         Column(

@@ -1,4 +1,4 @@
-package com.bookshare.app.ui.theme.login
+package com.bookshare.app.ui.login
 
 import androidx.compose.foundation.layout.Arrangement
 

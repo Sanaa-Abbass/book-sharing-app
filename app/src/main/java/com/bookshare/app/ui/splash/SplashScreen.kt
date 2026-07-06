@@ -1,4 +1,4 @@
-package com.bookshare.app.ui.theme.splash
+package com.bookshare.app.ui.splash
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize

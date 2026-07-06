@@ -24,6 +24,9 @@ class BookViewModel : ViewModel(){
     var errorMessage by mutableStateOf<String?>(null)
         private set
 
+    var selectedBook by mutableStateOf<Book?>(null)
+        private set
+
     fun loadBooks(context: Context){
         viewModelScope.launch {
             isLoading = true
@@ -54,5 +57,22 @@ class BookViewModel : ViewModel(){
                 isLoading = false
             }
         }
+    }
+
+    fun loadBook(context: Context, id: Int){
+
+        viewModelScope.launch{
+            val token =TokenManager(context).accessToken.first()
+
+            if (token == null)
+                return@launch
+
+            val response = repository.getBook("Bearer $token",id)
+
+            if (response.isSuccessful){
+                selectedBook= response.body()
+            }
+        }
+
     }
 }
