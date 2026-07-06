@@ -1,6 +1,7 @@
-package com.bookshare.app.ui.theme.home
+package com.bookshare.app.ui.home
 
 
+import android.util.Log
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.lazy.LazyColumn
@@ -25,7 +26,7 @@ import androidx.navigation.compose.rememberNavController
 
 import com.bookshare.app.navigation.Screen
 
-import com.bookshare.app.ui.theme.home.components.BookCard
+import com.bookshare.app.ui.home.components.BookCard
 import com.bookshare.app.viewmodel.AuthViewModel
 import com.bookshare.app.viewmodel.BookViewModel
 
@@ -136,7 +137,11 @@ fun HomeScreen(navController: NavHostController) {
 
             LazyColumn {
                 items(bookViewModel.books) { book ->
-                    BookCard(book)
+                    BookCard(book , onClick = {
+                        Log.d("HomeScreen", "Book ID = ${book.id}")
+                        navController.navigate(Screen.BookDetails.createRoute(book.id))
+                    }
+                  )
                 }
             }
         }

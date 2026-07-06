@@ -1,4 +1,4 @@
-package com.bookshare.app.ui.theme.register
+package com.bookshare.app.ui.register
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
