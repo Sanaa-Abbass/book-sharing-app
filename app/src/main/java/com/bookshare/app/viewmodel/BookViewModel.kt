@@ -33,7 +33,7 @@ class BookViewModel : ViewModel(){
             errorMessage = null
 
             try {
-                val  token = "Bearer " +TokenManager(context).accessToken.first()
+                val  token = "Bearer " +TokenManager(context).getAccessToken()
                 val  response = repository.getBooks(token)
 
                 if (token == null) {
@@ -62,7 +62,7 @@ class BookViewModel : ViewModel(){
     fun loadBook(context: Context, id: Int){
 
         viewModelScope.launch{
-            val token =TokenManager(context).accessToken.first()
+            val token =TokenManager(context).getAccessToken()
 
             if (token == null)
                 return@launch
@@ -71,6 +71,9 @@ class BookViewModel : ViewModel(){
 
             if (response.isSuccessful){
                 selectedBook= response.body()
+                print("selectedBook : $selectedBook")
+            }else{
+                println(response.errorBody()?.string())
             }
         }
 
