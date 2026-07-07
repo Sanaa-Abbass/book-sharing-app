@@ -42,4 +42,10 @@ interface ApiService {
         @Header("Authorization") token: String,
         @Body book: Book
     ): Response<Book>
+
+    @POST("api/borrow/")
+    suspend fun createBorrowRequest(
+        @Header("Authorization") token: String,
+        @Body request: BorrowRequestCreate
+    ): Response<BorrowRequest>
 }
